@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nossolar | Um lar cheio de amor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wisteria: #C69FD5;
+      --lemon: #FDFDC9;
+      --cream: #FFFEF8;
+      --ink: #514657;
+      --muted: #897D8B;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Times New Roman", serif;
+    }
+
+    header {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee5ef;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      color: var(--ink);
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      margin-left: 25px;
+      font-size: 16px;
+    }
+
+    .hero {
+      background: var(--lemon);
+      padding: 85px 8%;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .house {
+      width: min(310px, 38%);
+      height: 260px;
+      border: 2px solid var(--wisteria);
+      border-radius: 48% 48% 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wisteria);
+      font-size: 100px;
+      transform: rotate(2deg);
+    }
+
+    .section {
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .category {
+      border: 1px solid var(--wisteria);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .category.active,
+    .category:hover {
+      background: var(--wisteria);
+      color: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #eee6ef;
+      padding: 13px;
+    }
+
+    .product-image {
+      background: #f5edf6;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--wisteria);
+      font-size: 38px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 18px 8px 10px;
+    }
+
+    .product-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      font-weight: 400;
+      margin-bottom: 9px;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .product-info button,
+    .primary-button {
+      background: var(--wisteria);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .product-info button:hover,
+    .primary-button:hover {
+      opacity: .85;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 15px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: var(--lemon);
+      text-align: center;
+      padding: 45px 20px;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        padding: 20px;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 60px 25px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero p {
+        margin: auto;
+      }
+
+      .house {
+        width: 180px;
+        height: 160px;
+        font-size: 65px;
+      }
+
+      .section {
+        padding: 55px 20px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">nossolar.</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#presentes">Presentes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="eyebrow">Um novo capítulo começa aqui</div>
+        <h1>Um lar se constrói com amor e pequenos detalhes.</h1>
+        <p>
+          Estamos preparando nosso cantinho com muito carinho.
+          Escolhemos alguns presentes que vão fazer parte dessa
+          nova história. Que alegria ter você com a gente!
+        </p>
+      </div>
+
+      <div class="house" aria-label="Ilustração de uma casa">⌂</div>
+    </section>
+
+    <section class="section" id="presentes">
+      <div class="section-heading">
+        <h2>Nossa lista de presentes</h2>
+        <p>Um pouquinho de cada coisa para o nosso novo lar.</p>
+      </div>
+
+      <div class="categories">
+        <button class="category active" type="button">Todos</button>
+        <button class="category" type="button">Cozinha</button>
+        <button class="category" type="button">Quarto</button>
+        <button class="category" type="button">Decoração</button>
+        <button class="category" type="button">Casa</button>
+      </div>
+
+      <div class="products" id="lista-produtos">
+        <div class="empty">
+          <h3>Nosso cantinho está sendo preparado!</h3>
+          <p>Em breve, os presentes escolhidos estarão por aqui. ♡</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>nossolar.</strong>
+    <p>Feito com carinho para celebrar um novo começo.</p>
+  </footer>
+
+</body>
+</html>
