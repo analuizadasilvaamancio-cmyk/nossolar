@@ -408,6 +408,16 @@ function renderProducts() {
           <h3>${safe(p.nome)}</h3>
           <p>${safe(p.descricao || '')}</p>
           ${p.preco ? `<strong>R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</strong>` : ''}
+
+${p.link_compra ? `
+  <p>
+    <a href="${safe(p.link_compra)}" target="_blank"
+       rel="noopener noreferrer"
+       style="display:inline-block; padding:11px 18px; border-radius:30px; background:#C69FD5; color:white; text-decoration:none;">
+      Comprar presente
+    </a>
+  </p>
+` : ''}
           <p>
             <button class="primary" onclick="openReserve(${Number(p.id)})">
               Quero presentear
