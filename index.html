@@ -475,7 +475,7 @@ $('confirmReserve').onclick = async () => {
   $('confirmReserve').disabled = false;
 
   if (error) {
-    $('reserveMsg').textContent = 'Não foi possível concluir a reserva.';
+    $('reserveMsg').textContent = 'Erro: ' + error.message;
     console.error(error);
     return;
   }
