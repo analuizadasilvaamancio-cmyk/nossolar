@@ -283,16 +283,7 @@ footer {
   </button>
 
   <button id="logoutBtn">Sair</button>
-    <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-  <button id="changePasswordBtn" type="button"
-    onclick="trocarSenha()"
-    style="background:#FDFDC9; color:#333;">
-    Trocar minha senha
-  </button>
-
-  <button id="logoutBtn">Sair</button>
     </div>
-
     <h3>Cadastrar presente</h3>
 
     <form id="productForm">
@@ -728,17 +719,7 @@ async function trocarSenha() {
     alert("Enviamos um link de recuperação para seu e-mail!");
   }
   }
-  db.auth.getUser().then(async ({ data }) => {
-  if (!data.user) return;
 
-  const { data: admin } = await db.rpc('eh_administrador');
-  if (!admin) return;
-
-  const botao = document.createElement('button');
-  botao.textContent = 'Trocar minha senha';
-  botao.onclick = trocarSenha;
-  document.body.appendChild(botao);
-});
 </script>
 
 </body>
