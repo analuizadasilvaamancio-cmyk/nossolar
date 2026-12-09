@@ -711,7 +711,7 @@ async function trocarSenha() {
   } else {
     alert("Enviamos um link de recuperação para seu e-mail!");
   }
-  }'
+  }
   db.auth.getUser().then(async ({ data }) => {
   if (!data.user) return;
 
