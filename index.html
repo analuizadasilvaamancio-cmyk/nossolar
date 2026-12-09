@@ -1,332 +1,674 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nossolar | Um lar cheio de amor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nossolar.</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    :root {
-      --wisteria: #C69FD5;
-      --lemon: #FDFDC9;
-      --cream: #FFFEF8;
-      --ink: #514657;
-      --muted: #897D8B;
-      --white: #FFFFFF;
-    }
+<style>
+:root {
+  --wisteria: #C69FD5;
+  --lemon: #FDFDC9;
+  --cream: #fffdf7;
+  --ink: #423b40;
+  --muted: #827984;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* { box-sizing: border-box; }
 
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: "Times New Roman", serif;
-    }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Times New Roman", serif;
+}
 
-    header {
-      padding: 25px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee5ef;
-    }
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee7ee;
+}
 
-    .logo {
-      font-family: "Playfair Display", serif;
-      font-size: 30px;
-      color: var(--ink);
-      letter-spacing: 1px;
-    }
+.logo {
+  font: 600 28px "Playfair Display", serif;
+  color: #74567f;
+  text-decoration: none;
+}
 
-    nav a {
-      text-decoration: none;
-      color: var(--ink);
-      margin-left: 25px;
-      font-size: 16px;
-    }
+nav a {
+  margin-left: 20px;
+  color: inherit;
+  text-decoration: none;
+}
 
-    .hero {
-      background: var(--lemon);
-      padding: 85px 8%;
-      min-height: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 35px;
-    }
+.hero {
+  text-align: center;
+  padding: 76px 20px 65px;
+  background: linear-gradient(120deg, #fdfdc9, #f7edf8);
+}
 
-    .hero-content {
-      max-width: 560px;
-    }
+.hero .house {
+  font-size: 46px;
+  color: #9875a4;
+}
 
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
+.hero h1 {
+  font: 500 clamp(34px, 6vw, 58px)/1.12 "Playfair Display", serif;
+  max-width: 760px;
+  margin: 16px auto;
+}
 
-    h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(38px, 5vw, 62px);
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 22px;
-    }
+.hero p {
+  font-size: 18px;
+  color: var(--muted);
+}
 
-    .hero p {
-      font-size: 19px;
-      line-height: 1.7;
-      color: var(--muted);
-      max-width: 440px;
-    }
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 50px 22px 80px;
+}
 
-    .house {
-      width: min(310px, 38%);
-      height: 260px;
-      border: 2px solid var(--wisteria);
-      border-radius: 48% 48% 12px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--wisteria);
-      font-size: 100px;
-      transform: rotate(2deg);
-    }
+.section-title {
+  text-align: center;
+  font: 500 34px "Playfair Display", serif;
+}
 
-    .section {
-      padding: 75px 7%;
-    }
+.intro {
+  text-align: center;
+  color: var(--muted);
+}
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
 
-    .section-heading h2 {
-      font-family: "Playfair Display", serif;
-      font-size: 38px;
-      font-weight: 400;
-      margin-bottom: 12px;
-    }
+button {
+  font: 16px "Times New Roman";
+  border: 0;
+  border-radius: 30px;
+  padding: 11px 18px;
+  background: var(--lemon);
+  cursor: pointer;
+  color: var(--ink);
+}
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 17px;
-    }
+button.primary {
+  background: var(--wisteria);
+  color: white;
+}
 
-    .categories {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 35px;
-    }
+button:disabled {
+  opacity: .5;
+}
 
-    .category {
-      border: 1px solid var(--wisteria);
-      background: transparent;
-      color: var(--ink);
-      border-radius: 30px;
-      padding: 10px 22px;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
 
-    .category.active,
-    .category:hover {
-      background: var(--wisteria);
-      color: white;
-    }
+.card {
+  background: white;
+  border: 1px solid #eee7ee;
+  border-radius: 15px;
+  overflow: hidden;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
-    }
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #f4edf5;
+}
 
-    .product-card {
-      background: white;
-      border: 1px solid #eee6ef;
-      padding: 13px;
-    }
+.card-body {
+  padding: 17px;
+}
 
-    .product-image {
-      background: #f5edf6;
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--wisteria);
-      font-size: 38px;
-    }
+.card h3 {
+  font: 22px "Playfair Display", serif;
+}
 
-    .product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.card p {
+  color: var(--muted);
+  line-height: 1.4;
+}
 
-    .product-info {
-      padding: 18px 8px 10px;
-    }
+.empty {
+  text-align: center;
+  padding: 50px 15px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
 
-    .product-info h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 21px;
-      font-weight: 400;
-      margin-bottom: 9px;
-    }
+.admin-area {
+  margin-top: 50px;
+  padding: 24px;
+  border: 1px solid #e8ddeb;
+  border-radius: 14px;
+  background: white;
+}
 
-    .product-info p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 12px;
-    }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 13px;
+  border: 1px solid #ddd0e1;
+  border-radius: 8px;
+  font: 16px "Times New Roman";
+}
 
-    .product-info button,
-    .primary-button {
-      background: var(--wisteria);
-      border: none;
-      color: white;
-      padding: 12px 20px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 15px;
-    }
+label {
+  display: block;
+}
 
-    .product-info button:hover,
-    .primary-button:hover {
-      opacity: .85;
-    }
+footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--lemon);
+}
 
-    .empty {
-      text-align: center;
-      padding: 40px 15px;
-      color: var(--muted);
-      grid-column: 1 / -1;
-      line-height: 1.7;
-    }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
 
-    footer {
-      background: var(--lemon);
-      text-align: center;
-      padding: 45px 20px;
-      line-height: 1.8;
-    }
+.modal.show {
+  display: flex;
+}
 
-    footer strong {
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      font-weight: 400;
-    }
+.panel {
+  background: var(--cream);
+  padding: 25px;
+  border-radius: 16px;
+  width: min(520px, 100%);
+}
 
-    @media (max-width: 750px) {
-      header {
-        padding: 20px;
-      }
+.hidden {
+  display: none;
+}
 
-      nav a {
-        margin-left: 10px;
-        font-size: 14px;
-      }
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
 
-      .hero {
-        padding: 60px 25px;
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .hero p {
-        margin: auto;
-      }
-
-      .house {
-        width: 180px;
-        height: 160px;
-        font-size: 65px;
-      }
-
-      .section {
-        padding: 55px 20px;
-      }
-
-      .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .products {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+@media(max-width: 600px) {
+  header { padding: 18px 5%; }
+  nav a { margin-left: 10px; }
+  .hero { padding: 55px 18px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">nossolar.</div>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#presentes">Presentes</a>
-    </nav>
-  </header>
+<header>
+  <a class="logo" href="#">nossolar.</a>
+  <nav>
+    <a href="#presentes">Presentes</a>
+    <a href="#admin">Administração</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <div class="eyebrow">Um novo capítulo começa aqui</div>
-        <h1>Um lar se constrói com amor e pequenos detalhes.</h1>
-        <p>
-          Estamos preparando nosso cantinho com muito carinho.
-          Escolhemos alguns presentes que vão fazer parte dessa
-          nova história. Que alegria ter você com a gente!
-        </p>
-      </div>
+<section class="hero">
+  <div class="house">⌂</div>
+  <h1>Um lar se constrói com amor e pequenos detalhes.</h1>
+  <p>Estamos preparando nosso cantinho. Escolha um presente para fazer parte dessa história.</p>
+</section>
 
-      <div class="house" aria-label="Ilustração de uma casa">⌂</div>
-    </section>
+<main id="presentes">
 
-    <section class="section" id="presentes">
-      <div class="section-heading">
-        <h2>Nossa lista de presentes</h2>
-        <p>Um pouquinho de cada coisa para o nosso novo lar.</p>
-      </div>
+<h2 class="section-title">Nossa lista de presentes</h2>
+<p class="intro">Cada carinho ajuda a transformar uma casa em lar.</p>
 
-      <div class="categories">
-        <button class="category active" type="button">Todos</button>
-        <button class="category" type="button">Cozinha</button>
-        <button class="category" type="button">Quarto</button>
-        <button class="category" type="button">Decoração</button>
-        <button class="category" type="button">Casa</button>
-      </div>
+<div class="filters" id="filters">
+  <button class="primary" data-cat="Todos">Todos</button>
+  <button data-cat="Cozinha">Cozinha</button>
+  <button data-cat="Quarto">Quarto</button>
+  <button data-cat="Decoração">Decoração</button>
+  <button data-cat="Casa">Casa</button>
+</div>
 
-      <div class="products" id="lista-produtos">
-        <div class="empty">
-          <h3>Nosso cantinho está sendo preparado!</h3>
-          <p>Em breve, os presentes escolhidos estarão por aqui. ♡</p>
+<div class="grid" id="products">
+  <div class="empty">Carregando nossa lista...</div>
+</div>
+
+<section class="admin-area" id="admin">
+  <h2 class="section-title">Área administrativa</h2>
+  <p class="intro">Acesso reservado às administradoras.</p>
+
+  <div id="loginBox">
+    <label>E-mail
+      <input id="email" type="email">
+    </label>
+    <label>Senha
+      <input id="password" type="password">
+    </label>
+    <button class="primary" id="loginBtn">Entrar</button>
+    <p id="loginMsg" class="small"></p>
+  </div>
+
+  <div id="adminBox" class="hidden">
+    <button id="logoutBtn">Sair</button>
+
+    <h3>Cadastrar presente</h3>
+
+    <form id="productForm">
+      <input type="hidden" id="editId">
+
+      <label>Nome
+        <input id="pname" required>
+      </label>
+
+      <label>Descrição
+        <textarea id="pdesc"></textarea>
+      </label>
+
+      <label>Categoria
+        <select id="pcat">
+          <option>Cozinha</option>
+          <option>Quarto</option>
+          <option>Decoração</option>
+          <option>Casa</option>
+        </select>
+      </label>
+
+      <label>Preço (opcional)
+        <input id="pprice" type="number" step="0.01">
+      </label>
+
+      <label>Link da imagem
+        <input id="pimage" type="url">
+      </label>
+
+      <label>Link para comprar
+        <input id="plink" type="url">
+      </label>
+
+      <button class="primary" type="submit">Salvar presente</button>
+      <button type="button" id="cancelEdit">Limpar</button>
+    </form>
+
+    <h3>Presentes cadastrados</h3>
+    <div id="adminProducts"></div>
+
+    <h3>Reservas</h3>
+    <div id="reservations"></div>
+  </div>
+</section>
+</main>
+
+<footer>Feito com carinho · nossolar.</footer>
+
+<div class="modal" id="reserveModal">
+  <div class="panel">
+    <h2 class="section-title">Reservar presente</h2>
+    <p id="reserveProduct"></p>
+
+    <label>Seu nome
+      <input id="guestName">
+    </label>
+
+    <label>Contato
+      <input id="guestContact">
+    </label>
+
+    <button class="primary" id="confirmReserve">Confirmar reserva</button>
+    <button id="closeModal">Cancelar</button>
+    <p id="reserveMsg" class="small"></p>
+  </div>
+</div>
+<script>
+const SUPABASE_URL = 'https://tzpuskcfferwwkffbbmh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TyE7vjVM1iBoDUWgNq072Q_duJ7K3UA';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let allProducts = [];
+let selectedProduct = null;
+let category = 'Todos';
+
+const $ = id => document.getElementById(id);
+
+function safe(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+async function loadProducts() {
+  const { data, error } = await db
+    .from('produtos')
+    .select('*')
+    .eq('disponivel', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('products').innerHTML =
+      '<div class="empty">Não foi possível carregar os presentes.</div>';
+    console.error(error);
+    return;
+  }
+
+  allProducts = data || [];
+  renderProducts();
+}
+
+function renderProducts() {
+  const items = category === 'Todos'
+    ? allProducts
+    : allProducts.filter(p => p.categoria === category);
+
+  $('products').innerHTML = items.length
+    ? items.map(p => `
+      <article class="card">
+        <img src="${safe(p.imagem || '')}" alt="${safe(p.nome)}"
+             onerror="this.style.display='none'">
+        <div class="card-body">
+          <h3>${safe(p.nome)}</h3>
+          <p>${safe(p.descricao || '')}</p>
+          ${p.preco ? `<strong>R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</strong>` : ''}
+          <p>
+            <button class="primary" onclick="openReserve(${Number(p.id)})">
+              Quero presentear
+            </button>
+          </p>
         </div>
-      </div>
-    </section>
-  </main>
+      </article>
+    `).join('')
+    : '<div class="empty">Nossa lista está sendo preparada. Em breve teremos novidades!</div>';
+}
 
-  <footer>
-    <strong>nossolar.</strong>
-    <p>Feito com carinho para celebrar um novo começo.</p>
-  </footer>
+$('filters').addEventListener('click', event => {
+  if (!event.target.dataset.cat) return;
+
+  category = event.target.dataset.cat;
+
+  document.querySelectorAll('#filters button').forEach(button => {
+    button.classList.toggle('primary', button === event.target);
+  });
+
+  renderProducts();
+});
+
+window.openReserve = id => {
+  selectedProduct = allProducts.find(p => p.id === id);
+
+  if (!selectedProduct) return;
+
+  $('reserveProduct').textContent = selectedProduct.nome;
+  $('reserveMsg').textContent = '';
+  $('reserveModal').classList.add('show');
+};
+
+$('closeModal').onclick = () => {
+  $('reserveModal').classList.remove('show');
+};
+
+$('confirmReserve').onclick = async () => {
+  const name = $('guestName').value.trim();
+  const contact = $('guestContact').value.trim();
+
+  if (!name || !contact) {
+    $('reserveMsg').textContent = 'Preencha seu nome e contato.';
+    return;
+  }
+
+  $('confirmReserve').disabled = true;
+
+  const { data, error } = await db.rpc('reservar_produto', {
+    p_produto_id: selectedProduct.id,
+    p_nome_convidado: name,
+    p_contato: contact
+  });
+
+  $('confirmReserve').disabled = false;
+
+  if (error) {
+    $('reserveMsg').textContent = 'Não foi possível concluir a reserva.';
+    console.error(error);
+    return;
+  }
+
+  if (data === 'sucesso') {
+    $('reserveMsg').textContent =
+      'Reserva confirmada! Obrigada pelo carinho 💜';
+
+    await loadProducts();
+
+    setTimeout(() => {
+      $('reserveModal').classList.remove('show');
+    }, 1300);
+  } else if (data === 'indisponivel') {
+    $('reserveMsg').textContent =
+      'Esse presente já foi reservado por outra pessoa.';
+  } else {
+    $('reserveMsg').textContent = 'Confira os dados e tente novamente.';
+  }
+};
+
+loadProducts();
+</script>
+<script>
+let adminProductsCache = [];
+
+async function showAdmin() {
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) return;
+
+  $('loginBox').classList.add('hidden');
+  $('adminBox').classList.remove('hidden');
+
+  await loadAdmin();
+}
+
+$('loginBtn').onclick = async () => {
+  const { error } = await db.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+
+  if (error) {
+    $('loginMsg').textContent = 'E-mail ou senha incorretos.';
+    return;
+  }
+
+  $('loginMsg').textContent = 'Login realizado!';
+  await showAdmin();
+};
+
+$('logoutBtn').onclick = async () => {
+  await db.auth.signOut();
+
+  $('adminBox').classList.add('hidden');
+  $('loginBox').classList.remove('hidden');
+};
+
+async function loadAdmin() {
+  const { data: products, error } = await db
+    .from('produtos')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('adminProducts').textContent =
+      'Não foi possível carregar os produtos. Verifique as permissões.';
+    console.error(error);
+    return;
+  }
+
+  adminProductsCache = products || [];
+
+  $('adminProducts').innerHTML = adminProductsCache.map(p => `
+    <p>
+      <strong>${safe(p.nome)}</strong>
+      · ${p.disponivel ? 'Disponível' : 'Reservado'}
+      <button onclick="editProduct(${Number(p.id)})">Editar</button>
+      <button onclick="deleteProduct(${Number(p.id)})">Excluir</button>
+    </p>
+  `).join('') || '<p>Nenhum presente cadastrado.</p>';
+
+  const { data: reservations, error: reservationError } = await db
+    .from('reservas')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (reservationError) {
+    $('reservations').textContent =
+      'Não foi possível carregar as reservas.';
+    console.error(reservationError);
+    return;
+  }
+
+  $('reservations').innerHTML = (reservations || []).map(r => `
+    <div style="padding:12px 0;border-bottom:1px solid #eee">
+      <strong>${safe(r.nome_convidado)}</strong>
+      <p>Contato: ${safe(r.contato)}</p>
+      <p>Produto: ${Number(r.produto_id)}</p>
+      <p>Status: ${safe(r.status)}</p>
+      ${r.status === 'reservado'
+        ? `<button onclick="releaseReservation(${Number(r.id)},${Number(r.produto_id)})">Liberar presente</button>`
+        : ''}
+    </div>
+  `).join('') || '<p>Nenhuma reserva ainda.</p>';
+}
+
+window.editProduct = id => {
+  const p = adminProductsCache.find(item => item.id === id);
+
+  if (!p) return;
+
+  $('editId').value = p.id;
+  $('pname').value = p.nome || '';
+  $('pdesc').value = p.descricao || '';
+  $('pcat').value = p.categoria || 'Casa';
+  $('pprice').value = p.preco || '';
+  $('pimage').value = p.imagem || '';
+  $('plink').value = p.link_compra || '';
+
+  document.getElementById('productForm').scrollIntoView({
+    behavior: 'smooth'
+  });
+};
+
+window.deleteProduct = async id => {
+  if (!confirm('Deseja realmente excluir este presente?')) return;
+
+  const { error } = await db
+    .from('produtos')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Não foi possível excluir o presente.');
+    console.error(error);
+    return;
+  }
+
+  await loadAdmin();
+  await loadProducts();
+};
+
+window.releaseReservation = async (reservationId, productId) => {
+  if (!confirm('Deseja liberar este presente novamente?')) return;
+
+  const { error: reservationError } = await db
+    .from('reservas')
+    .update({ status: 'liberado' })
+    .eq('id', reservationId);
+
+  if (reservationError) {
+    alert('Não foi possível atualizar a reserva.');
+    console.error(reservationError);
+    return;
+  }
+
+  const { error: productError } = await db
+    .from('produtos')
+    .update({ disponivel: true })
+    .eq('id', productId);
+
+  if (productError) {
+    alert('A reserva foi atualizada, mas não foi possível liberar o produto.');
+    console.error(productError);
+    return;
+  }
+
+  await loadAdmin();
+  await loadProducts();
+};
+
+$('productForm').onsubmit = async event => {
+  event.preventDefault();
+
+  const id = $('editId').value;
+
+  const product = {
+    nome: $('pname').value.trim(),
+    descricao: $('pdesc').value.trim(),
+    categoria: $('pcat').value,
+    preco: $('pprice').value
+      ? Number($('pprice').value)
+      : null,
+    imagem: $('pimage').value.trim(),
+    link_compra: $('plink').value.trim(),
+    disponivel: true
+  };
+
+  const query = id
+    ? db.from('produtos').update(product).eq('id', id)
+    : db.from('produtos').insert(product);
+
+  const { error } = await query;
+
+  if (error) {
+    alert('Não foi possível salvar. Verifique as permissões.');
+    console.error(error);
+    return;
+  }
+
+  $('productForm').reset();
+  $('editId').value = '';
+
+  await loadAdmin();
+  await loadProducts();
+
+  alert('Presente salvo com sucesso! 💜');
+};
+
+$('cancelEdit').onclick = () => {
+  $('productForm').reset();
+  $('editId').value = '';
+};
+
+db.auth.getSession().then(({ data }) => {
+  if (data.session) showAdmin();
+});
+</script>
 
 </body>
 </html>
