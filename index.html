@@ -668,7 +668,36 @@ $('cancelEdit').onclick = () => {
 db.auth.getSession().then(({ data }) => {
   if (data.session) showAdmin();
 });
+async function trocarSenha() {
+  const novaSenha = prompt("Digite sua nova senha:");
+  if (!novaSenha) return;
 
+  if (novaSenha.length < 8) {
+    alert("A senha precisa ter pelo menos 8 caracteres.");
+    return;
+  }
+
+  const { error } = await db.auth.updateUser({
+    password: novaSenha
+  });
+
+  if (error) {
+    alert("Erro ao trocar senha: " + error.message);
+  } else {
+    alert("Senha alterada com sucesso!");
+  }
+}
+  db.auth.getUser().then(async ({ data }) => {
+  if (!data.user) return;
+
+  const { data: admin } = await db.rpc('eh_administrador');
+  if (!admin) return;
+
+  const botao = document.createElement('button');
+  botao.textContent = 'Trocar minha senha';
+  botao.onclick = trocarSenha;
+  document.body.appendChild(botao);
+});
 </script>
 
 </body>
