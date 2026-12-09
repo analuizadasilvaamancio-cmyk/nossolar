@@ -260,7 +260,17 @@ footer {
     <label>Senha
       <input id="password" type="password">
     </label>
-    <button class="primary" id="loginBtn">Entrar</button>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+  <button class="primary" id="loginBtn" style="flex:1;">
+    Entrar
+  </button>
+
+  <button type="button" id="forgotPasswordBtn"
+    onclick="recuperarSenha()"
+    style="flex:1; background:#FDFDC9; color:#333;">
+    Esqueci minha senha
+  </button>
+    </div>
     <p id="loginMsg" class="small"></p>
   </div>
 
@@ -687,6 +697,21 @@ async function trocarSenha() {
     alert("Senha alterada com sucesso!");
   }
 }
+  async function recuperarSenha() {
+  const email = prompt("Digite seu e-mail de administrador:");
+
+  if (!email) return;
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://nossolar-db3.pages.dev"
+  });
+
+  if (error) {
+    alert("Erro ao enviar e-mail: " + error.message);
+  } else {
+    alert("Enviamos um link de recuperação para seu e-mail!");
+  }
+  }'
   db.auth.getUser().then(async ({ data }) => {
   if (!data.user) return;
 
