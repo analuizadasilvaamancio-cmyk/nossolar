@@ -496,22 +496,30 @@ $('confirmReserve').onclick = async () => {
     $('reserveMsg').textContent = 'Confira os dados e tente novamente.';
   }
 };
-
-loadProducts();
-</script>
-<script>
-let adminProductsCache = [];
-
 async function showAdmin() {
   const { data: { user } } = await db.auth.getUser();
 
   if (!user) return;
+
+  const { data: admin, error } = await db.rpc('eh_administrador');
+
+  if (error || !admin) {
+    await db.auth.signOut();
+    alert('Acesso permitido somente para administradoras.');
+    return;
+  }
 
   $('loginBox').classList.add('hidden');
   $('adminBox').classList.remove('hidden');
 
   await loadAdmin();
 }
+loadProducts();
+</script>
+<script>
+let adminProductsCache = [];
+
+
 
 $('loginBtn').onclick = async () => {
   const { error } = await db.auth.signInWithPassword({
